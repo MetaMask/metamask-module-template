@@ -40,7 +40,6 @@
     "lint:oxlint": "oxlint .",
     "lint:fix": "yarn lint:oxlint --fix && yarn lint:constraints --fix && yarn lint:misc --write && yarn lint:dependencies:fix && yarn lint:changelog --fix",
     "lint:misc": "oxfmt --ignore-path .gitignore",
-    "prepack": "./scripts/prepack.sh",
     "test": "vitest",
     "test:watch": "vitest --watch"
   },
