@@ -68,35 +68,20 @@ jobs:
     name: Build, lint, and test
     uses: ./.github/workflows/build-lint-test.yml
 
-  all-jobs-completed:
-    name: All jobs completed
-    runs-on: ubuntu-latest
-    needs:
-      - check-workflows
-      - analyse-code
-      - build-lint-test
-    permissions: {}
-    outputs:
-      PASSED: ${{ steps.set-output.outputs.PASSED }}
-    steps:
-      - name: Set PASSED output
-        id: set-output
-        run: echo "PASSED=true" >> "$GITHUB_OUTPUT"
-
   all-jobs-pass:
     name: All jobs pass
     if: ${{ always() }}
     runs-on: ubuntu-latest
-    needs: all-jobs-completed
+    needs:
+      - analyse-code
+      - build-lint-test
+      - check-workflows
     permissions: {}
+    env:
+      RESULTS: ${{ toJSON(needs.*.result) }}
     steps:
-      - name: Check that all jobs have passed
-        env:
-          PASSED: ${{ needs.all-jobs-completed.outputs.PASSED }}
-        run: |
-          if [[ $PASSED != "true" ]]; then
-            exit 1
-          fi
+      - name: Check the results of the other jobs
+        run: echo "$RESULTS" | jq -e 'all(. == "success")'
 
   is-release:
     # Filtering by `push` events ensures that we only release from the `main` branch, which is a
