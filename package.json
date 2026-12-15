@@ -29,7 +29,7 @@
   "scripts": {
     "audit-script": "node ./scripts/audit-script.ts",
     "build": "tsc --project tsconfig.build.json",
-    "build:docs": "typedoc",
+    "build:api-docs": "typedoc",
     "lint": "yarn lint:oxlint && yarn lint:constraints && yarn lint:misc --check && yarn lint:dependencies --check && yarn lint:changelog",
     "lint:changelog": "auto-changelog validate --formatter oxfmt",
     "lint:constraints": "yarn constraints",
