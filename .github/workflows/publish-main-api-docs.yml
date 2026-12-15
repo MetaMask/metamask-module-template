@@ -1,0 +1,15 @@
+name: Publish main branch API docs to GitHub Pages
+
+on:
+  push:
+    branches: main
+
+jobs:
+  publish-to-gh-pages:
+    name: Publish API docs to `staging` directory of `gh-pages` branch
+    permissions:
+      contents: write
+      id-token: write
+    uses: ./.github/workflows/publish-api-docs.yml
+    with:
+      destination_dir: staging

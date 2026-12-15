@@ -1,4 +1,4 @@
-name: Publish docs to GitHub Pages
+name: Publish API docs to GitHub Pages
 
 on:
   workflow_call:
@@ -8,8 +8,8 @@ on:
         type: string
 
 jobs:
-  publish-docs-to-gh-pages:
-    name: Publish docs to GitHub Pages
+  publish-api-docs-to-gh-pages:
+    name: Publish API docs to GitHub Pages
     runs-on: ubuntu-latest
     environment: github-pages
     permissions:
@@ -35,7 +35,7 @@ jobs:
           persist-credentials: false
       - name: Run build script
         if: ${{ steps.get-token.outcome == 'success' }}
-        run: yarn build:docs
+        run: yarn build:api-docs
       - name: Deploy to `${{ inputs.destination_dir }}` directory of `gh-pages` branch
         if: ${{ steps.get-token.outcome == 'success' }}
         uses: peaceiris/actions-gh-pages@de7ea6f8efb354206b205ef54722213d99067935
@@ -43,9 +43,9 @@ jobs:
           # A policy must be registered for this repo and workflow
           # within the Token Exchange Service.
           personal_token: ${{ steps.get-token.outputs.token }}
-          publish_dir: ./docs
+          publish_dir: ./api-docs
           destination_dir: ${{ inputs.destination_dir }}
       - name: Show warning if the get-token step failed
         if: ${{ steps.get-token.outcome == 'failure' }}
         run: |
-          echo "::warning::The docs publishing workflow failed because the required token could not be obtained. If you want to publish docs for this repo, you'll need to add a policy to the Token Exchange Service."
+          echo "::warning::The API docs publishing workflow failed because the required token could not be obtained. If you want to publish API docs for this repo, you'll need to add a policy to the Token Exchange Service."

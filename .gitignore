@@ -1,7 +1,7 @@
 .DS_Store
+api-docs/
 dist/
 coverage/
-docs/
 
 # Logs
 logs
